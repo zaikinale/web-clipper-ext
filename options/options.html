@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Настройки Web Clipper</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: #161616;
+      background: #f8f9fa;
+      min-width: 340px;
+    }
+
+    .card {
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e2e5e9;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .field--checkbox {
+      justify-content: flex-start;
+    }
+
+    label {
+      font-weight: 500;
+    }
+
+    input[type="number"] {
+      width: 90px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="color"] {
+      width: 48px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      background: #1f1f1f;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #333333;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #166534;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Настройки Web Clipper</h1>
+    <form id="settingsForm">
+      <div class="field">
+        <label for="badgeColor">Цвет фона бейджа</label>
+        <input id="badgeColor" name="badgeColor" type="color" />
+      </div>
+
+      <div class="field">
+        <label for="maxItems">Максимум записей (10–200)</label>
+        <input id="maxItems" name="maxItems" type="number" min="10" max="200" required />
+      </div>
+
+      <div class="field field--checkbox">
+        <input id="autoMarkRead" name="autoMarkRead" type="checkbox" />
+        <label for="autoMarkRead">Автоматически отмечать запись прочитанной при переходе по ссылке</label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Сохранить</button>
+        <span id="statusText" class="status" role="status"></span>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
